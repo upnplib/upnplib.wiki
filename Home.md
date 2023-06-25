@@ -5,3 +5,14 @@ Because it isn't possible in general to test if a software is thread-safe I will
 - [Using data that is not shared between threads](https://softwareengineering.stackexchange.com/a/285942)
 - Using immutable data
 - [Message passing with threads](https://web.mit.edu/6.005/www/fa14/classes/20-queues-locks/message-passing/#message_passing_with_threads)
+
+## Typical usage
+For an entry I will give an overview of typical usage of the UPnPlib as practiced with the [sample programs](https://github.com/upnplib/upnplib/tree/main/sample). I will try to order it to the sections given by the [UPnP™ Device Architecture 1.1](https://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf).
+
+### 0 Addressing
+- UpnpInit2()
+- UpnpGetServerIpAddress()
+- UpnpGetServerIp6Address()
+- UpnpGetServerUlaGuaIp6Address()
+
+### 1 Discovery
