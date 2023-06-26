@@ -11,8 +11,12 @@ For an entry I will give an overview of typical usage of the UPnPlib as practice
 
 ### 0 Addressing
 - UpnpInit2()
+- UpnpFinish()
 - UpnpGetServerIpAddress()
+- UpnpGetServerPort()
 - UpnpGetServerIp6Address()
+_ UpnpGetServerPort6()
 - UpnpGetServerUlaGuaIp6Address()
+- UpnpGetServerUlaGuaPort6()
 
 ### 1 Discovery
