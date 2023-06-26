@@ -15,7 +15,7 @@ For an entry I will give an overview of typical usage of the UPnPlib as practice
 - UpnpGetServerIpAddress()
 - UpnpGetServerPort()
 - UpnpGetServerIp6Address()
-_ UpnpGetServerPort6()
+- UpnpGetServerPort6()
 - UpnpGetServerUlaGuaIp6Address()
 - UpnpGetServerUlaGuaPort6()
 
