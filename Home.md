@@ -10,6 +10,9 @@ Because it isn't possible in general to test if a software is thread-safe I will
 For an entry I will give an overview of typical usage of the UPnPlib as practiced with the [sample programs](https://github.com/upnplib/upnplib/tree/main/sample). I will try to order it to the sections given by the [UPnP™ Device Architecture 1.1](https://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf).
 
 ### 0 Addressing
+#### Mainly used module
+- miniserver
+#### Typical used API calls
 - UpnpInit2()
 - UpnpFinish()
 - UpnpGetServerIpAddress()
