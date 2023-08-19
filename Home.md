@@ -22,6 +22,7 @@ For an entry I will give an overview of typical usage of the UPnPlib as practice
 - UpnpGetServerUlaGuaIp6Address()
 - UpnpGetServerUlaGuaPort6()
 - UpnpSetWebServerRootDir()
+- UpnpRegisterRootDevice*()
 
 ### 1 Discovery
 ### 2 Description
