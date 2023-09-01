@@ -25,7 +25,10 @@ For an entry I will give an overview of typical usage of the UPnPlib as practice
 - UpnpRegisterRootDevice*()
 
 ### 1 Discovery
+Managed with **SSDP**, the Simple Service Discovery Protocol.
 ### 2 Description
 ### 3 Control
+Managed with **SOAP**, the Simple Object Access Protocol.
 ### 4 Eventing
+Managed with **GENA**, the General Event Notification Architecture.
 ### 5 Presentation
