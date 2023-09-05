@@ -1,3 +1,4 @@
+__NOTOC__
 == Overview of the '''UPnP™''' steps ==
 For general reference the [https://www.upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf UPnP™ Device Architecture 1.1] with Document Revision Date: October 15, 2008 is used.
 
