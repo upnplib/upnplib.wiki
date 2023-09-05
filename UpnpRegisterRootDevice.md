@@ -1,0 +1,1 @@
+Simplified pseudo code to show internal program dependencies of the API call `UpnpRegisterRootDevice()`.
