@@ -1,0 +1,34 @@
+Simplified pseudo code to show internal program dependencies of the API call <code>UpnpRegisterRootDevice()</code>.
+
+      UpnpRegisterRootDevice3() same as
+  1.  UpnpRegisterRootDevice4()
+      |__ GetFreeHandle()
+      |
+      | // fill handle info
+      |__ Handle type = HND_DEVICE
+  2.  |__ UpnpDownloadXmlDoc()
+      |   |__ UpnpDownloadUrlItem()
+      |   |   |__ http_Download()
+      |   |
+      |   |__ ixmlParseBufferEx()
+      |   |__ free(xml_buf)
+      |   |__ if not IXL_SUCCESS
+      |          print critical xml error messages
+      |       else
+      |          #ifdef DEBUG
+      |            print XML document
+      |          #endif
+      |            print success
+      |
+      |__ ixmlDocument_getElementsByTagName() for "device"
+      |__ ixmlDocument_getElementsByTagName() for "serviceList"
+      | // end fill handle info
+      |
+      |__ #ifdef GENA
+      |     getServiceTable() only shown for DEBUG
+      |   #endif
+      |
+      |__ Set global variable UpnpSdkDeviceRegistered*
+
+# Two symbols for the same function are given for compatibility. The given function can do both.
+# A possible test url is <code>http://127.0.0.1:50001/tvdevicedesc.xml</code>.
