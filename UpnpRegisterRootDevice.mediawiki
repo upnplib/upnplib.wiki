@@ -1,14 +1,19 @@
-Simplified pseudo code to show internal program dependencies of the API call <code>UpnpRegisterRootDevice()</code>.
+== Needed Parameter to register a devive ==
+We are on '''UPnP™''' Step 0: "Addressing", so there is only local information available.
+* Path to the local webservers root directory, so the <code>UpnpSetWebServerRootDir()</code> has to be called first. With the sample program you can specify the path on the command line. If not given there it is set to default <code>tvdevicedesc.xml</code>.
+* XML file with the '''UPnP™''' root device description. Because it is also used for '''UPnP™''' responses to '''UPnP™''' requests from remote nodes it must be available in the local webservers root directory.
+
+== Simplified pseudo code ==
+This shows the internal program dependencies of the API call <code>UpnpRegisterRootDevice()</code>.
 
       UpnpRegisterRootDevice3() same as
   1.  UpnpRegisterRootDevice4()
       |__ GetFreeHandle()
-      |
-      | // fill handle info
+      |---------------------------- fill device handle info
       |__ Handle type = HND_DEVICE
   2.  |__ UpnpDownloadXmlDoc()
       |   |__ UpnpDownloadUrlItem()
-      |   |   |__ http_Download()
+  3.  |   |   |__ http_Download()
       |   |
       |   |__ ixmlParseBufferEx()
       |   |__ free(xml_buf)
@@ -22,7 +27,7 @@ Simplified pseudo code to show internal program dependencies of the API call <co
       |
       |__ ixmlDocument_getElementsByTagName() for "device"
       |__ ixmlDocument_getElementsByTagName() for "serviceList"
-      | // end fill handle info
+      |---------------------------- end fill device handle info
       |
       |__ #ifdef GENA
       |     getServiceTable() only shown for DEBUG
@@ -32,3 +37,4 @@ Simplified pseudo code to show internal program dependencies of the API call <co
 
 # Two symbols for the same function are given for compatibility. The given function can do both.
 # A possible test url is <code>http://127.0.0.1:50001/tvdevicedesc.xml</code>.
+# Extended API call with '''UPnP™'''-Request, -Response and -Download of a XML document with SSDP. For more details have a look at <code>test_http_Download.cpp</code>. With rootdevice registering all is done on local network interfaces to local files and it is questionable whether this is necessary.
