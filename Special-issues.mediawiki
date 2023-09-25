@@ -46,4 +46,8 @@ If we have well defined software interfaces of the Units we will link with share
 
 This is no problem as long as we use header file inlined build of constructors and destructors of the MOCK_METHOD() macros. Look at [https://google.github.io/googletest/gmock_cook_book.html#making-the-compilation-faster Making the Compilation Faster] to understand what I mean. But when we define that constructors and destructors in its own source file as suggested for optimization, static gtest/gmock libraries cannot be linked together with other shared libraries. We get a linker error <code>
 usr/bin/ld: ../lib/libgmock.a(gmock-all.cc.o): relocation R_X86_64_PC32 against symbol `_ZN7testing19FLAGS_gmock_verboseB5cxx11E' can not be used when making a shared object; recompile with -fPIC</code>. That's the reason why we always use shared linked Googletest libraries.
--->
+
+== Limitations with network sockets select() and its FD_SETSIZE ==
+For historical reasons network sockets <code>select()</code> supports 1024 sockets on Unix platforms to be selectable. This number is defined with symbol <code>FD_SETSIZE</code>. For further information have look at [https://devblogs.microsoft.com/oldnewthing/20221102-00/?p=107343 A history of the fd_set, FD_SETSIZE, and how it relates to WinSock]. This limits available network connections at the same time to 1023. Unfortunately Microsoft Windows does not follow this posix specification and has its FD_SETSIZE set to 64 by default as specified at [https://learn.microsoft.com/en-us/windows/win32/winsock/maximum-number-of-sockets-supported-2 Maximum Number of Sockets Supported]. There is also noted that FD_SETSIZE can be modified with a compiler option. To be portable on the same level I set <code>-DFD_SETSIZE=1024</code> for Winsock2 as global compile option with CMake.
+
+It is on the TODO list to use system function <code>poll()</code> (posix) and <code>WSAPoll()</code> (win32) instead of <code>select()</code>.
