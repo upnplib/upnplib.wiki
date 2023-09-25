@@ -1,3 +1,42 @@
+== Visibility support ==
+
+Visibility Support provides a powerful optimization. We use it as described at the [https://gcc.gnu.org/wiki/Visibility GCC Wiki - Visibility]. It only belongs to shared libraries. Here in short the needed steps configured for this library:
+
+* Enable Visibility Support with CMake on the whole project:
+ 
+ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+ set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
+ 
+ # or only on a target:
+ set_target_properties(upnplib_shared PROPERTIES
+ CXX_VISIBILITY_PRESET hidden
+ VISIBILITY_INLINES_HIDDEN ON)
+
+* When building a shared library set its compile definitions to <code>UPNPLIB_SHARED</code> and <code>UPNPLIB_EXPORTS</code>
+ 
+ add_library(upnplib_shared SHARED
+         ${UPNPLIB_SOURCE_FILES})
+ target_compile_definitions(upnplib_shared
+         PRIVATE UPNPLIB_SHARED
+         PRIVATE UPNPLIB_EXPORTS)
+
+* On every executable that uses the shared library set its compile definition to <code>UPNPLIB_SHARED</code>
+ 
+ add_executable(upnplibInfo_shared
+         ./src/upnplibInfo.cpp)
+ target_compile_definitions(upnplibInfo_shared
+         PRIVATE UPNPLIB_SHARED)
+ target_link_libraries(upnplibInfo_shared
+         PRIVATE upnplib_shared)
+
+* In your header files, wherever you want an interface or API made public outside the current Dynamic Shared Object, place <code>UPNPLIB_API</code> in struct, class and function declarations you wish to make public. You should not specify it in the definition of your source files. On Microsoft Windows Visual Studio it does not compile with an error. You should never do it on templated or static functions because they are defined to be local.
+ 
+ UPNPLIB_API int PublicFunc();
+ class UPNPLIB_API PublicClass{};
+ struct UPNPLIB_API PublicStruct{};
+
+* For optimization with using <code>UPNPLIB_LOCAL</code> look at the [https://gcc.gnu.org/wiki/Visibility GCC Wiki - Visibility]. Usualy private member functions of a class are prefixed with <code>UPNPLIB_LOCAL</code>.
+
 == Shared versions of gtest/gmock libraries ==
 We have to use the '''shared linked''' Googletest libraries <code>gtest, gtest_main, gmock, gmock_main</code> because then they can be used to link with other shared '''and''' static libraries.
 
@@ -7,3 +46,4 @@ If we have well defined software interfaces of the Units we will link with share
 
 This is no problem as long as we use header file inlined build of constructors and destructors of the MOCK_METHOD() macros. Look at [https://google.github.io/googletest/gmock_cook_book.html#making-the-compilation-faster Making the Compilation Faster] to understand what I mean. But when we define that constructors and destructors in its own source file as suggested for optimization, static gtest/gmock libraries cannot be linked together with other shared libraries. We get a linker error <code>
 usr/bin/ld: ../lib/libgmock.a(gmock-all.cc.o): relocation R_X86_64_PC32 against symbol `_ZN7testing19FLAGS_gmock_verboseB5cxx11E' can not be used when making a shared object; recompile with -fPIC</code>. That's the reason why we always use shared linked Googletest libraries.
+-->
