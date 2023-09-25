@@ -1,0 +1,9 @@
+== Shared versions of gtest/gmock libraries ==
+We have to use the '''shared linked''' Googletest libraries <code>gtest, gtest_main, gmock, gmock_main</code> because then they can be used to link with other shared '''and''' static libraries.
+
+Our Unit Test executables link with shared or static libraries depending on what they are need. If it is needed to test static functions with its limited scope to the source file, the tested code must be included into the the test source. Then only static target link libraries can be used. Otherwise we get import/export conflicts of symbols on linking.
+
+If we have well defined software interfaces of the Units we will link with shared libraries. But Googletest only provide to build one version of its libraries. either shared or statically.
+
+This is no problem as long as we use header file inlined build of constructors and destructors of the MOCK_METHOD() macros. Look at [https://google.github.io/googletest/gmock_cook_book.html#making-the-compilation-faster Making the Compilation Faster] to understand what I mean. But when we define that constructors and destructors in its own source file as suggested for optimization, static gtest/gmock libraries cannot be linked together with other shared libraries. We get a linker error <code>
+usr/bin/ld: ../lib/libgmock.a(gmock-all.cc.o): relocation R_X86_64_PC32 against symbol `_ZN7testing19FLAGS_gmock_verboseB5cxx11E' can not be used when making a shared object; recompile with -fPIC</code>. That's the reason why we always use shared linked Googletest libraries.
