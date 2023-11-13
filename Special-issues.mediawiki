@@ -29,9 +29,9 @@ Visibility Support provides a powerful optimization. We use it as described at t
  target_link_libraries(upnplibInfo_shared
          PRIVATE upnplib_shared)
 
-* In your header files, wherever you want an interface or API made public outside the current Dynamic Shared Object, place <code>UPNPLIB_API</code> in struct, class and function declarations you wish to make public. You should not specify it in the definition of your source files. On Microsoft Windows Visual Studio it does not compile with an error. You should never do it on templated or static functions because they are defined to be local.
+* In your header files, wherever you want an interface or API made public outside the current Dynamic Shared Object, place <code>UPNPLIB_API</code> in struct, class and function declarations you wish to make public. You should not specify it in the definition of your source files. On Microsoft Windows Visual Studio it does not compile due to an error. You should never do it on templated or static functions because they are defined to be local.
  
- UPNPLIB_API int PublicFunc();
+ UPNPLIB_API int PublicFreeFunc();
  class UPNPLIB_API PublicClass{};
  struct UPNPLIB_API PublicStruct{};
 
