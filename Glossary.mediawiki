@@ -1,3 +1,10 @@
+;address family
+: The address family is one of
+: '''AF_UNSPEC''' for an unspecified or unknown address family
+: '''AF_INET6''' for the IPv6 protocol stack
+: '''AF_INET''' for the IPv4 protocol stack.
+: No other address family is supported.
+
 ;<div id="connection">connection</div>
 : A connection is an object that describes a network communication between a client and server. It has always two [[Glossary#socket|#sockets]], a local and a remote one. The local socket will '''bind''' to a local interface socket address, the remote one will be '''accept'''ed. One of the connections properties is either connection type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
 
