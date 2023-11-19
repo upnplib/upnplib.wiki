@@ -1,12 +1,26 @@
 ;<div id="connection">connection</div>
 : A connection is an object that describes a network communication between a client and server. It has always two [[Glossary#socket|#sockets]], a local and a remote one. The local socket will '''bind''' to a local interface socket address, the remote one will be '''accept'''ed. One of the connections properties is either connection type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
+
 ;connections
 : This is a container object that contains [[Glossary#connection|#connections]].
 ;connection type, conntype
-: This is a main property of a [[Glossary#connection|#connection]]. It is either '''SOCK_STREAM''' for a stateful TCP connection or '''SOCK_DGRAM''' for a stateless UDP datagram connection. A socket bound as endpoint to a connection must have the same connection type property as the connection it is bound to.  
+: This is a main property of a [[Glossary#connection|#connection]]. It is either '''SOCK_STREAM''' for a stateful TCP connection or '''SOCK_DGRAM''' for a stateless UDP datagram connection. A socket bound as endpoint to a connection must have the same connection type property as the connection it is bound to.
+
 ;<div id="netaddress">netaddress</div>
 : This is a string of an IPv4 or IPv6 internet network address as described at [https://en.wikipedia.org/wiki/IP_address Wikipedia IP address]. A complete netaddress consists of ip address and port number. Examples are <code>"[2001:db8:1234:5678:9abc:def0:1234:5678]:56789"</code>, <code>"[2001:db8::1]:59877"</code>, <code>"[2001:db8::2]"</code> same as <code>"[2001:db8::2]:0"</code>, <code>"192.168.123.234:56789"</code>, <code>"192.168.1.2"</code> same as <code>"192.168.1.2:0"</code>. The IPv6 address part must always be surrounded by <code>[]</code> otherwise it cannot be unique with a port number.
+
 ;port
 : The port number is part of the [[Glossary#netaddress|#netaddress]]. It specifies a specific service provided by a host with the ip address as defined by the POSIX standard. Port 0 has a special meaning and represents the '''unknown port'''. A not given port number is coded with the zero port number. This means for example that netaddress <code>"[2001:db8::1]"</code> is the same as <code>"[2001:db8::2]:"</code> and <code>"[2001:db8::2]:0"</code>, or <code>"192.168.1.2"</code> is the same as <code>"192.168.1.2:"</code> and <code>"192.168.1.2:0"</code>.
+
 ;<div id="socket">socket</div>
 : If nothing others said, with socket we mean a network socket. It is an endpoint for a network communication as given by the POSIX specification and in the library it is an object. One of its properties is either AF_INET or AF_INET6 or AF_UNSPEC (if unbound). Other types are not supported. A free socket will '''bind''' to a [[Glossary#connection|#connection]] at the local end to become part of it and must have the same connection type as given by the connetion.
+
+;socket address, sockaddr
+: These are trivial address structures used by sockets and defined by the POSIX standard, depending on the address family. The structures are summarized in a union:
+    union sockaddr_t {
+    ::sockaddr_storage ss;
+    ::sockaddr_in6 sin6;
+    ::sockaddr_in sin;
+    ::sockaddr sa;
+    };
+The socket address is the union <code>sockaddr_t</code> and has always the <code>sizeof(::sockaddr_storage)</code> that is able to hold all other structures. For further information about ussage of this union have a look at [https://stackoverflow.com/a/76548581/5014688 sockaddr structures as union].
