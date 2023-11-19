@@ -3,7 +3,7 @@
 ;connections
 : This is a container object that contains [[Glossary#connection|#connections]].
 ;connection type, conntype
-: This is a main property of a [[Glossary#connection|#connection]]. It is either '''SOCK_STREAM''' for a stateful TCP connection or '''SOCK_DGRAM''' for a stateless datagram connection. A socket bound as endpoint to a connection must have the same connection type property as the connection it is bound to.  
+: This is a main property of a [[Glossary#connection|#connection]]. It is either '''SOCK_STREAM''' for a stateful TCP connection or '''SOCK_DGRAM''' for a stateless UDP datagram connection. A socket bound as endpoint to a connection must have the same connection type property as the connection it is bound to.  
 ;<div id="netaddress">netaddress</div>
 : This is a string of an IPv4 or IPv6 internet network address as described at [https://en.wikipedia.org/wiki/IP_address Wikipedia IP address]. A complete netaddress consists of ip address and port number. Examples are <code>"[2001:db8:1234:5678:9abc:def0:1234:5678]:56789"</code>, <code>"[2001:db8::1]:59877"</code>, <code>"[2001:db8::2]"</code> same as <code>"[2001:db8::2]:0"</code>, <code>"192.168.123.234:56789"</code>, <code>"192.168.1.2"</code> same as <code>"192.168.1.2:0"</code>. The IPv6 address part must always be surrounded by <code>[]</code> otherwise it cannot be unique with a port number.
 ;port
