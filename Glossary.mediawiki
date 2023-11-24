@@ -6,7 +6,7 @@
 : No other address family is supported.
 
 ;<div name="connection">connection</div>
-: A connection is an object that describes a network communication between UPnP nodes. It is a [[Glossary#unicast_link|#uniicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
+: A connection is an object that describes a network communication between UPnP nodes. It is a [[Glossary#unicast_link|#unicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
 
 ;connections
 : This is a container object that contains [[Glossary#connection|#connections]].
