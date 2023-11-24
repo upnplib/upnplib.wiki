@@ -5,22 +5,22 @@
 : '''AF_INET''' for the IPv4 protocol stack
 : No other address family is supported.
 
-;<div id="connection">connection</div>
+;<div name="connection">connection</div>
 : A connection is an object that describes a network communication between UPnP nodes. It is a [[Glossary#unicast_link|#uniicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
 
 ;connections
 : This is a container object that contains [[Glossary#connection|#connections]].
 
-;<div id="multicast_link" name="multicast_link">multicast link</div>
+;<div name="multicast_link" name="multicast_link">multicast link</div>
 : This is a [[Glossary#connection|#connection]] that follows the multicast specification. It has one local [[Glossary#socket|#socket]] and a number of remote sockets that are interested to receive UPnP messages. It uses stateless UDP datagrams as given by its sockets of type SOCK_DGRAM.
 
-;<div id="netaddress">netaddress</div>
+;<div name="netaddress">netaddress</div>
 : This is a string of an IPv4 or IPv6 internet network address as described at [https://en.wikipedia.org/wiki/IP_address Wikipedia IP address]. A complete netaddress consists of ip address and port number. Examples are <code>"[2001:db8:1234:5678:9abc:def0:1234:5678]:56789"</code>, <code>"[2001:db8::1]:59877"</code>, <code>"[2001:db8::2]"</code> same as <code>"[2001:db8::2]:0"</code>, <code>"192.168.123.234:56789"</code>, <code>"192.168.1.2"</code> same as <code>"192.168.1.2:0"</code>. The IPv6 address part must always be surrounded by <code>[]</code> otherwise it cannot be unique with a port number.
 
 ;port
 : The port number is part of the [[Glossary#netaddress|#netaddress]]. It specifies a specific service provided by a host with the ip address as defined by the POSIX standard. Port 0 has a special meaning and represents the '''unknown port'''. A not given port number is coded with the zero port number. This means for example that netaddress <code>"[2001:db8::1]"</code> is the same as <code>"[2001:db8::2]:"</code> and <code>"[2001:db8::2]:0"</code>, or <code>"192.168.1.2"</code> is the same as <code>"192.168.1.2:"</code> and <code>"192.168.1.2:0"</code>.
 
-;<div id="socket">socket</div>
+;<div name="socket">socket</div>
 : If nothing others said, with socket I mean a network socket. It is an endpoint for a network communication as given by the POSIX specification and in the library it is an object. One of its properties is either AF_INET or AF_INET6 or AF_UNSPEC (if unbound). Other types are not supported. A free socket will '''bind''' to the ip address of a local network interface and must have the same socket type SOCK_STREAM or SOCK_DGRAM as given by the [[Glossary#connetion|#connection]] it will be get part of. A local socket can be managed with objects from <code>SSockaddr</code>, a remote socket can be managed with objects from <code>CAddrinfo</code>.
 
 ;socket address, sockaddr
