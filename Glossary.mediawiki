@@ -6,7 +6,7 @@
 : No other address family is supported.
 
 ;<div id="connection">connection</div>
-: A connection is an object that describes a network communication between UPnP nodes. It is a [[unicast_link|#uniicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
+: A connection is an object that describes a network communication between UPnP nodes. It is a [[Glossary#unicast_link|#uniicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
 
 ;connections
 : This is a container object that contains [[Glossary#connection|#connections]].
@@ -36,5 +36,5 @@ The socket address is the union <code>sockaddr_t</code> and has always the <code
 ;socket type, socktype
 : This is a main property of a [[Glossary#connection|#connection]]. It is either SOCK_STREAM for a stateful TCP connection or SOCK_DGRAM for a stateless UDP datagram connection. A socket as endpoint of a connection must have the same socket type property as the connection.
 
-;<div id="unicast_link" name="unicast_link">unicast link</div>
+;<div name="unicast_link">unicast link</div>
 : This is a [[Glossary#connection|#connection]] with exactly two [[Glossary#socket|#sockets]], each on its endpoints, a local and a remote one. The local socket will '''bind''' to a local interface socket address, the remote one will be '''accept'''ed. It uses a stateful TCP stream as given by its sockets of type SOCK_STREAM.
