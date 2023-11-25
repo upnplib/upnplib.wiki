@@ -6,13 +6,13 @@
 : No other address family is supported.
 
 ;<div name="connection">connection</div>
-: A connection is an object that describes a network communication between UPnP nodes. It is a [[Glossary#unicast_link|#unicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
+: A connection is an object that describes a network communication between '''UPnP™''' nodes. It is a [[Glossary#unicast_link|#unicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
 
 ;connections
 : This is a container object that contains [[Glossary#connection|#connections]].
 
 ;<div name="multicast_link" name="multicast_link">multicast link</div>
-: This is a [[Glossary#connection|#connection]] that follows the multicast specification. It has one local [[Glossary#socket|#socket]] and a number of remote sockets that are interested to receive UPnP messages. It uses stateless UDP datagrams as given by its sockets of type SOCK_DGRAM.
+: This is a [[Glossary#connection|#connection]] that follows the multicast specification. It has one local [[Glossary#socket|#socket]] and a number of remote sockets that are interested to receive '''UPnP™''' messages. It uses stateless UDP datagrams as given by its sockets of type SOCK_DGRAM.
 
 ;<div name="netaddress">netaddress</div>
 : This is a string of an IPv4 or IPv6 internet network address as described at [https://en.wikipedia.org/wiki/IP_address Wikipedia IP address]. A complete netaddress consists of ip address and port number. Examples are <code>"[2001:db8:1234:5678:9abc:def0:1234:5678]:56789"</code>, <code>"[2001:db8::1]:59877"</code>, <code>"[2001:db8::2]"</code> same as <code>"[2001:db8::2]:0"</code>, <code>"192.168.123.234:56789"</code>, <code>"192.168.1.2"</code> same as <code>"192.168.1.2:0"</code>. The IPv6 address part must always be surrounded by <code>[]</code> otherwise it cannot be unique with a port number.
