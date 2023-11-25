@@ -51,3 +51,21 @@ usr/bin/ld: ../lib/libgmock.a(gmock-all.cc.o): relocation R_X86_64_PC32 against 
 For historical reasons network sockets <code>select()</code> supports 1024 sockets on Unix platforms to be selectable. This number is defined with symbol <code>FD_SETSIZE</code>. For further information have look at [https://devblogs.microsoft.com/oldnewthing/20221102-00/?p=107343 A history of the fd_set, FD_SETSIZE, and how it relates to WinSock]. This limits available network connections at the same time to 1023. Unfortunately Microsoft Windows does not follow this posix specification and has its FD_SETSIZE set to 64 by default as specified at [https://learn.microsoft.com/en-us/windows/win32/winsock/maximum-number-of-sockets-supported-2 Maximum Number of Sockets Supported]. There is also noted that FD_SETSIZE can be modified with a compiler option. To be portable on the same level I set <code>-DFD_SETSIZE=1024</code> for Winsock2 as global compile option with CMake.
 
 It is on the TODO list to use system function <code>poll()</code> (posix) and <code>WSAPoll()</code> (win32) instead of <code>select()</code>.
+
+== The problem with SIGPIPE ==
+There is a well known problem with getting a signal when trying to write to the (local) socket of a [[Glossary#unicast_link|unicast link]] and one of its two sockets is closed. Because we should know the status of the local socket, this is mainly a problem if the remote end has been closed by its node because we do not have control on it. For further details have a look at the References. There is a simple solution to disable SIGPIPE in general for the whole process with <code>signal(SIGPIPE, SIG_IGN);</code>. But this is not a solution for a library because it affects the user program.
+
+For a socket there are options using <code>setsockopt()</code> to disable SIGPIPE that are different on different platforms with different behavior. Lets try to have an overview for the supported platforms:
+;Linux
+: The <code>MSG_NOSIGNAL</code> option turns the SIGPIPE behavior off, on a per call basis for calling <code>send</code> or <code>sendmsg</code>. This means that you have to set this option before every call.
+;OS X
+: On this operating system there is a <code>SO_NOSIGPIPE</code> option for sockets available. In addition a preprocessor macro has defined <code>SO_NOSIGPIPE</code> by default so you can conditional compile with <code>#ifdef SO_NOSIGPIPE</code> to use the socket option or not when it isn't supported. Don't confuse the socket option with the same named macro definition. Setting this option is effected for all subsequent calls of <code>send()</code>. The socket option has no effect on calling <code>write()</code>
+;Microsoft Windows
+: There is nothing to do with Microsoft Windows. It does not invoke a signal.
+
+In addition to setting options there is also a portable solution available by ''"Temporarily mask the signal on the current thread"'' (see References). Yes, it's as complicated as it sounds. But I use it for this library and have made a class <code>CSigpipe</code> to handle it and encapsulate the implementation.
+
+'''References:'''<br/>
+[https://www.doof.me.uk/2020/09/23/sigpipe-and-how-to-ignore-it/ SIGPIPE and how to ignore it]<br/>
+[https://stackoverflow.com/q/108183/5014688 How to prevent SIGPIPEs (or handle them properly)]<br/>
+[https://web.archive.org/web/20200126153413/http://www.microhowto.info:80/howto/ignore_sigpipe_without_affecting_other_threads_in_a_process.html Ignore SIGPIPE without affecting other threads in a process]
