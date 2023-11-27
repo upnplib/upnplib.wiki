@@ -65,7 +65,7 @@ For a socket there are options using <code>setsockopt()</code> to disable SIGPIP
 : There is nothing to do with Microsoft Windows. It does not invoke a signal.
 
 In addition to setting options there is also a portable solution available by ''"Temporarily mask the signal on the current thread"'' (see References). Yes, it's as complicated as it sounds. It comes to play when using '''OpenSSL'''. It uses the system function <code>write()</code> instead of <code>send()</code> so the options as shown above are not usable. I have made a class <code>CSigpipe</code> to handle it and encapsulate the implementation.
-
+----
 '''References:'''<br/>
 [https://www.doof.me.uk/2020/09/23/sigpipe-and-how-to-ignore-it/ SIGPIPE and how to ignore it]<br/>
 [https://stackoverflow.com/q/108183/5014688 How to prevent SIGPIPEs (or handle them properly)]<br/>
