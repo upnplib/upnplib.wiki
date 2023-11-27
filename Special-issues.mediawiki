@@ -3,17 +3,17 @@
 Visibility Support provides a powerful optimization. We use it as described at the [https://gcc.gnu.org/wiki/Visibility GCC Wiki - Visibility]. It only belongs to shared libraries. Here in short the needed steps configured for this library:
 
 * Enable Visibility Support with CMake on the whole project:
- 
+
  set(CMAKE_CXX_VISIBILITY_PRESET hidden)
  set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
- 
+
  # or only on a target:
  set_target_properties(upnplib_shared PROPERTIES
  CXX_VISIBILITY_PRESET hidden
  VISIBILITY_INLINES_HIDDEN ON)
 
 * When building a shared library set its compile definitions to <code>UPNPLIB_SHARED</code> and <code>UPNPLIB_EXPORTS</code>
- 
+
  add_library(upnplib_shared SHARED
          ${UPNPLIB_SOURCE_FILES})
  target_compile_definitions(upnplib_shared
@@ -21,7 +21,7 @@ Visibility Support provides a powerful optimization. We use it as described at t
          PRIVATE UPNPLIB_EXPORTS)
 
 * On every executable that uses the shared library set its compile definition to <code>UPNPLIB_SHARED</code>
- 
+
  add_executable(upnplibInfo_shared
          ./src/upnplibInfo.cpp)
  target_compile_definitions(upnplibInfo_shared
@@ -30,7 +30,7 @@ Visibility Support provides a powerful optimization. We use it as described at t
          PRIVATE upnplib_shared)
 
 * In your header files, wherever you want an interface or API made public outside the current Dynamic Shared Object, place <code>UPNPLIB_API</code> in struct, class and function declarations you wish to make public. You should not specify it in the definition of your source files. On Microsoft Windows Visual Studio it does not compile due to an error. You should never do it on templated or static functions because they are defined to be local.
- 
+
  UPNPLIB_API int PublicFreeFunc();
  class UPNPLIB_API PublicClass{};
  struct UPNPLIB_API PublicStruct{};
@@ -57,13 +57,14 @@ There is a well known problem with getting a signal when trying to write to the 
 
 For a socket there are options using <code>setsockopt()</code> to disable SIGPIPE that are different on different platforms with different behavior. Lets try to have an overview for the supported platforms:
 ;Linux
-: The <code>MSG_NOSIGNAL</code> option turns the SIGPIPE behavior off, on a per call basis for calling <code>send</code> or <code>sendmsg</code>. This means that you have to set this option before every call.
+: The <code>MSG_NOSIGNAL</code> option turns the SIGPIPE behavior off, on a per call basis for calling <code>send</code> or <code>sendmsg</code>. Just set the flag <code>MSG_NOSIGNAL</code> on the function calls.
 ;OS X
-: On this operating system there is a <code>SO_NOSIGPIPE</code> option for sockets available. In addition a preprocessor macro has defined <code>SO_NOSIGPIPE</code> by default so you can conditional compile with <code>#ifdef SO_NOSIGPIPE</code> to use the socket option or not when it isn't supported. Don't confuse the socket option with the same named macro definition. Setting this option is effected for all subsequent calls of <code>send()</code>. The socket option has no effect on calling <code>write()</code>
+: On this operating system there is a <code>SO_NOSIGPIPE</code> option for sockets available. Setting this option with <code>setsockopt()</code> for the used socket file descriptor is effected for all subsequent calls of <code>send()</code>. The socket option has no effect on calling <code>write()</code>.
+
 ;Microsoft Windows
 : There is nothing to do with Microsoft Windows. It does not invoke a signal.
 
-In addition to setting options there is also a portable solution available by ''"Temporarily mask the signal on the current thread"'' (see References). Yes, it's as complicated as it sounds. But I use it for this library and have made a class <code>CSigpipe</code> to handle it and encapsulate the implementation.
+In addition to setting options there is also a portable solution available by ''"Temporarily mask the signal on the current thread"'' (see References). Yes, it's as complicated as it sounds. It comes to play when using '''OpenSSL'''. It uses the system function <code>write()</code> instead of <code>send()</code> so the options as shown above are not usable. I have made a class <code>CSigpipe</code> to handle it and encapsulate the implementation.
 
 '''References:'''<br/>
 [https://www.doof.me.uk/2020/09/23/sigpipe-and-how-to-ignore-it/ SIGPIPE and how to ignore it]<br/>
