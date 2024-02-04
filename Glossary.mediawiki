@@ -1,3 +1,5 @@
+== The glossary describes the basic specifications. ==
+
 ;address family
 : The address family is one of
 : '''AF_UNSPEC''' for an unspecified or unknown address family
@@ -9,7 +11,13 @@
 : A connection is an object that describes a network communication between '''UPnP™''' nodes. It is a [[Glossary#unicast_link|#unicast link]] or a [[Glossary#multicast_link|#multicast link]]. One of the connections properties is either socket type SOCK_STREAM or SOCK_DGRAM. Other types are not supported. A connection is a member of the connections container.
 
 ;connections
-: This is a container object that contains [[Glossary#connection|#connections]].
+: This is a C++ container object that contains [[Glossary#connection|#connections]].
+
+;<div name="control_point">control point</div>
+: Retrieves [[Glossary#UPnP_device|#UPnP device]] and [[Glossary#service|#service]] descriptions, sends actions to services, polls for service state variables, and receives events from services.
+
+;<div name="logical_device">logical device</div>
+: A C++ container object that embeds one or more [[Glossary#service|#services]] and advertises its presence on network(s). It may also embed other logical devices.
 
 ;<div name="multicast_link" name="multicast_link">multicast link</div>
 : This is a [[Glossary#connection|#connection]] that follows the multicast specification. It has one local [[Glossary#socket|#socket]] and a number of remote sockets that are interested to receive '''UPnP™''' messages. It uses stateless UDP datagrams as given by its sockets of type SOCK_DGRAM.
@@ -31,6 +39,12 @@
 : 4.1.4 Canceling a subscription with UNSUBSCRIBE, page 94: ''o cancel a subscription, a publisher MUST send a response in the following format within 30 seconds, including expected transmission time.'' and ''If there is an error with the cancellation request, the publisher MUST send a response with one of the following errors. The response MUST be sent within 30 seconds, including expected transmission time.''
 : 4.3.2 Unicast eventing: Event messages: NOTIFY, page 100: ''To acknowledge receipt of this event message, a subscriber MUST respond within 30 seconds, including expected transmission time.'' and ''If there is an error with the event message, the subscriber MUST respond with one of the following errors. The response MUST be sent within 30 seconds, including expected transmission time.''
 
+;<div name="root_device">root device</div>
+: A [[Glossary#logical_device|#logical device]] that is not embedded in any other logical device.
+
+;<div name="service">service</div>
+: Logical functional unit. Smallest units of control. Exposes actions and models the state of a [[Glossary#UPnP_device|#UPnP device]] with state variables.
+
 ;<div name="socket">socket</div>
 : If nothing others said, with socket I mean a network socket. It is an endpoint for a network communication as given by the POSIX specification and in the library it is an object. One of its properties is either AF_INET or AF_INET6 or AF_UNSPEC (if unbound). Other types are not supported. A free socket will '''bind''' to the ip address of a local network interface and must have the same socket type SOCK_STREAM or SOCK_DGRAM as given by the [[Glossary#connection|#connection]] it will be get part of. A local socket can be managed with objects from <code>SSockaddr</code>, a remote socket can be managed with objects from <code>CAddrinfo</code>.
 
@@ -49,3 +63,6 @@ The socket address is the union <code>sockaddr_t</code> and has always the <code
 
 ;<div name="unicast_link">unicast link</div>
 : This is a [[Glossary#connection|#connection]] with exactly two [[Glossary#socket|#sockets]], each on its endpoints, a local and a remote one. The local socket will '''bind''' to a local interface socket address, the remote one will be '''accept'''ed. It uses a stateful TCP stream as given by its sockets of type SOCK_STREAM.
+
+;<div name="UPnP_device">UPnP device</div>
+: Any physical network node that serves at least a [[Glossary#root_device|#root device]].
